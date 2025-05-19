@@ -21,3 +21,12 @@ La aplicación está diseñada siguiendo los principios de la **Clean Architectu
 - **Responsabilidad**: Gestionar la interacción con sistemas externos, como bases de datos y servidores web.
 - **Componentes Principales**: Definidos por interfaces de repositorio que permiten la inyección de dependencias.
 - **Repositorios**: `PublicationRepository`, `FollowRepository`, `TimelineRepository`.
+
+## Base de Datos en Memoria
+
+Actualmente, el proyecto utiliza una base de datos en memoria para simplificar el desarrollo y prueba. Sin embargo para un ambiente productivo se recomendaría utilizar un sistema mixto de SQL y NoSQL:
+
+- **Información de cuentas de usuario**: PostgreSQL, esto debido a su capacidad para garantizar la consistencia de datos, ejecutar consultas complejas y ofrecer características de seguridad.
+- **Publicaciones y cronologías**: Cassandra, esto por su escalabilidad horizontal, alta disponibilidad y rendimiento optimizado para operaciones intensivas de lectura/escritura, lo que lo hace perfecto para datos sociales masivos y distribuidos.
+
+Esta combinación equilibrada permite asegurar la integridad de los datos críticos mientras se proporciona rendimiento y escalabilidad para datos de alta interacción.
