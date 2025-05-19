@@ -33,4 +33,9 @@ Esta combinación equilibrada permite asegurar la integridad de los datos críti
 
 ## Cola de procesamiento
 
-Actualmente se implementó una lógica que imita el funcionamiento de una cola de procesamiento al propagar las publicaciones en las cronologías de los seguidores, sin embargo, esta pensado para funcionar por medio de colas en SQS ejecutando la propagación en lambdas, de esta forma se permite un procesamiento altamente escalable y eficiente.
+El sistema actual simula una cola de procesamiento para propagar publicaciones en las cronologías de los seguidores. En un entorno de producción, se recomienda implementar:
+
+- **Amazon SQS**: Para manejar las colas de mensajes, asegurando la entrega eficiente y fiable de publicaciones a procesar.
+- **AWS Lambda**: Para ejecutar las tareas de propagación de cronologías de manera escalable y sin necesidad de servidores fijos, optimizando los costos y adaptándose a variaciones en la carga de trabajo.
+
+Esta configuración permitirá un procesamiento altamente escalable y eficiente, alineándose con los objetivos del sistema para soportar una gran base de usuarios y volúmenes de datos.
