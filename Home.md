@@ -30,3 +30,7 @@ Actualmente, el proyecto utiliza una base de datos en memoria para simplificar e
 - **Publicaciones y cronologías**: Cassandra, esto por su escalabilidad horizontal, alta disponibilidad y rendimiento optimizado para operaciones intensivas de lectura/escritura, lo que lo hace perfecto para datos sociales masivos y distribuidos.
 
 Esta combinación equilibrada permite asegurar la integridad de los datos críticos mientras se proporciona rendimiento y escalabilidad para datos de alta interacción.
+
+## Cola de procesamiento
+
+Actualmente se implementó una lógica que imita el funcionamiento de una cola de procesamiento al propagar las publicaciones en las cronologías de los seguidores, sin embargo, esta pensado para funcionar por medio de colas en SQS ejecutando la propagación en lambdas, de esta forma se permite un procesamiento altamente escalable y eficiente.
